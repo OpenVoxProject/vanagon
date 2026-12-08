@@ -31,7 +31,7 @@ group(:development, :test) do
   gem 'rubocop-rake', require: false
   gem 'rubocop-rspec', require: false
   gem 'simplecov', require: false
-  gem 'webmock', '~> 3.18'
+  gem 'webmock', '~> 4.3'
   gem 'yard', require: false
 end
 
