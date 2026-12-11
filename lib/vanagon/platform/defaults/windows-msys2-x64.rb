@@ -24,6 +24,14 @@ platform 'windows-msys2-x64' do |plat|
   # like `/usr/bin/` should work fine, but fully-qualified Windows paths like
   # `C:/msys64/usr/bin/` might point to the "wrong" MSYS2 installation.
   plat.provision_with("/usr/bin/pacman -S --noconfirm --needed #{packages.join(' ')}")
+  # The upstream MSYS2 filesystem package stopped creating /var/tmp
+  # in December 2026:
+  #
+  #   https://github.com/msys2/MSYS2-packages/commit/048c79354f433518747bbc1bd52ae1705c69b256
+  #
+  # Add this directory back during provisioning.
+  plat.provision_with('/usr/bin/mkdir -p /var/tmp')
+
   plat.install_build_dependencies_with '/usr/bin/pacman -S --noconfirm --needed'
 
   plat.make '/usr/bin/make'
